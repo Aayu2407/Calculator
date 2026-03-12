@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Calculator</title>
+        <style>
+            body{
+                background-color: red;
+            }
+            .head{
+                font-size: 60px;
+                display: block;
+                text-align: center;
+            }
+            .page{
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+            }
+            .container{
+                display: grid;
+                grid-template-columns: repeat(3,60px);
+            }
+            .numbers{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 60px;
+                height: 65px;
+                border: 1px solid;
+            }
+            .number-container{
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                border: 1px solid;
+            }
+            .operator{
+                display: flex;
+                flex-direction: column;
+                width: 80px;
+            }
+            .sign{
+                display: grid;
+                grid-template-columns: repeat(2,40px);
+                height: 120px;
+            }
+            .sign button {
+                width: 40px;
+                height: 60px;
+                border: 1px solid;
+            }
+            .equal-btn {
+                height: 100px;
+                width: 80px;
+                border: 1px solid;
+            }
+            .answer{
+                height: 50px;
+                border: 1px solid;
+                margin-bottom: 1px;
+                width: 260px;
+                background-color: grey;
+            }
+            button:hover{
+                background-color: gray;
+                cursor: pointer;
+            }
+            .clear{
+                width: 80px;
+            }
+            .clear button {
+                width: 100%;
+                height: 40px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="page">
+            <div>
+                <p class="head">Calculator</p>
+                <div id="output-area" class="answer"></div>
+                <div class="number-container">
+                    <div class="container">
+                        <button class="numbers" onclick="num=1;add()">1</button>
+                        <button class="numbers" onclick="num=2;add()">2</button>
+                        <button class="numbers" onclick="num=3;add()">3</button>
+                        <button class="numbers" onclick="num=4;add()">4</button>
+                        <button class="numbers" onclick="num=5;add()">5</button>
+                        <button class="numbers" onclick="num=6;add()">6</button>
+                        <button class="numbers" onclick="num=7;add()">7</button>
+                        <button class="numbers" onclick="num=8;add()" >8</button>
+                        <button class="numbers" onclick="num=9;add()">9</button>
+                        <button class="numbers">.</button>
+                        <button class="numbers" style="width: 120px;" onclick="num=0; add()">0</button>
+                    </div>
+                    <div class="operator">
+                        <div class="clear"><button onclick="answer=''; document.getElementById('output-area').textContent=''">AC</button></div>
+                        <div class="sign">
+                            <button onclick="num='+';add()">+</button>
+                            <button onclick="num='*';add()">*</button>
+                            <button onclick="num='/';add()">/</button>
+                            <button onclick="num='-';add()">-</button>
+                        </div>
+                        <button class="equal-btn" onclick="calculate()">=</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+                let num ='';
+                let answer='';
+                
+                function add(){
+                    answer = answer + num;
+                    document.getElementById("output-area").textContent = answer;
+                }
+                function calculate(){
+                    answer = eval(answer).toString();
+                    document.getElementById("output-area").textContent = answer;
+                }
+        </script>
+    </body>
+</html>
